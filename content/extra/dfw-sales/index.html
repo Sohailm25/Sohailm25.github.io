@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DFW fashion sales</title>
-<meta name="claude:search" content="A filterable list of upcoming estate sales, vintage pop-ups, shop events, thrift deals and retail sales across the Dallas-Fort Worth area, grouped by day from Dec 16, 2026. Filter by date, type, drive time and style match, and see which entries had their source page re-checked. Tag-style labels on cards; also has a standing shops list. Resembles an events calendar crossed with a shopping roster.">
+<meta name="claude:search" content="A filterable list of upcoming estate sales, vintage pop-ups, shop events, thrift deals and retail sales across the Dallas-Fort Worth area, grouped by day from Dec 16, 2026. Filter by date, type, drive time and style match, and see which entries had their source page re-checked. Tag-style labels on cards. Resembles an events calendar.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#9c1f45">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* layout: sticky filter bar over a day-by-day card list; garment hang-tag labels carry the event type */
+  /* layout: filter bar over a day-by-day card list; garment hang-tag labels carry the event type */
   --bg: #f2f1f4;
   --surface: #ffffff;
   --ink: #1b1a22;
@@ -45,15 +45,11 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 v
 a { color: var(--accent); text-underline-offset: 2px; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-header.top { padding: 28px 0 8px; }
+header.top { padding: 28px 0 14px; }
 .eyebrow { margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 h1 { margin: 0 0 8px; font: 800 clamp(30px, 6vw, 48px)/1.05 var(--display); letter-spacing: -.02em; text-wrap: balance; }
 .lede { margin: 0; max-width: 68ch; color: var(--muted); }
-nav.tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 16px; border-bottom: 1px solid var(--line); }
-nav.tabs a { padding: 10px 14px; text-decoration: none; color: var(--muted); font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -1px; }
-nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
-nav.tabs a span { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
-.filters { background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 0; }
+.filters { background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; }
 .filters .wrap { display: flex; flex-direction: column; gap: 8px; }
 .frow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .frow input[type=search], .frow select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 40px; }
@@ -62,7 +58,7 @@ nav.tabs a span { font-weight: 500; color: var(--muted); font-variant-numeric: t
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .chk { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; color: var(--muted); min-height: 36px; }
 .count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-main { padding: 16px 0 56px; }
+main { padding: 16px 0 24px; }
 h2.day { margin: 28px 0 10px; font: 800 22px/1.2 var(--display); letter-spacing: -.01em; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 h2.day small { font: 500 14px var(--body); color: var(--muted); letter-spacing: 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; }
@@ -78,35 +74,27 @@ h2.day small { font: 500 14px var(--body); color: var(--muted); letter-spacing: 
 .where, .notes, .more p, .sub { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
 .notes { color: var(--ink); }
 details.more { font-size: 14px; }
-details.more summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details.more summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 10px 0; }
 details.more p { margin-top: 6px; }
 .foot { margin-top: auto; padding-top: 8px; display: flex; gap: 6px 12px; flex-wrap: wrap; align-items: center; font-size: 14px; border-top: 1px dashed var(--line); }
+.foot a { padding: 4px 0; }
 .badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
 .badge.ok, .badge.fix { color: var(--ok); }
 .badge.soft, .badge.social { color: var(--warn); }
 .picks { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 14px 14px 16px; margin: 4px 0 8px; }
 .picks h2 { margin: 0 0 4px; font: 800 22px var(--display); }
 .picks > p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
-.list { display: grid; gap: 8px; }
-.row { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 2px; }
-.row h3 { margin: 0; font: 600 16px/1.3 var(--body); overflow-wrap: anywhere; }
 .empty { padding: 32px 0; color: var(--muted); }
-.method { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; max-width: 78ch; }
-.method h2 { margin: 0 0 8px; font: 800 22px var(--display); }
-.method h3 { margin: 16px 0 4px; font: 600 16px var(--body); }
-.method p, .method li { font-size: 15px; }
-.method ul { padding-left: 20px; margin: 4px 0; }
-button.more-btn { margin-top: 12px; }
+.about { padding: 8px 16px 56px; max-width: 78ch; }
+.about h2 { margin: 0 0 6px; font: 800 20px var(--display); }
+.about p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
 .fdet > summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; color: var(--accent); }
 .fdet .frow + .frow { margin-top: 8px; }
-details.more summary { padding: 10px 0; }
-.foot a { padding: 4px 0; }
 @media (min-width: 720px) { .fdet > summary { display: none; } }
 @media (max-width: 719px) {
   .wrap { padding: 0 14px; }
+  .about { padding: 8px 14px 48px; }
   header.top { padding-top: 20px; }
-  nav.tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -14px; margin-right: -14px; padding: 0 14px; }
-  nav.tabs a { white-space: nowrap; flex: none; padding: 12px; }
   .scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -14px; margin-right: -14px; padding: 2px 14px 6px; }
   .chip { flex: none; min-height: 40px; }
   .frow select { flex: 1 1 calc(50% - 4px); min-width: 0; }
@@ -126,7 +114,6 @@ details.more summary { padding: 10px 0; }
     <p class="eyebrow">From Dec 16, 2026 · within about 60 minutes of Plano</p>
     <h1>DFW fashion sales</h1>
     <p class="lede" id="lede">Loading the list.</p>
-    <nav class="tabs" aria-label="Sections" id="tabs"></nav>
   </div>
 </header>
 <div class="filters" id="filters">
@@ -135,27 +122,32 @@ details.more summary { padding: 10px 0; }
       <input type="search" id="q" placeholder="Search name, city, address, notes" aria-label="Search">
     </div>
     <details class="fdet" id="fdet">
-    <summary id="fsum">Filters</summary>
-    <div class="frow">
-      <select id="fit" aria-label="Style match">
-        <option value="3">Style match 3 only</option>
-        <option value="2" selected>Style match 2 and up</option>
-        <option value="0">All style matches</option>
-      </select>
-      <select id="mins" aria-label="Drive time">
-        <option value="30">Within 30 min</option>
-        <option value="45">Within 45 min</option>
-        <option value="60" selected>Within 60 min</option>
-      </select>
-      <label class="chk" id="verWrap" for="ver"><input type="checkbox" id="ver"> Source page checked only</label>
-    </div>
-    <div class="frow scroll" id="rangeRow" role="group" aria-label="Dates"></div>
-    <div class="frow scroll" id="kindRow" role="group" aria-label="Types"></div>
+      <summary id="fsum">Filters</summary>
+      <div class="frow">
+        <select id="fit" aria-label="Style match">
+          <option value="3">Style match 3 only</option>
+          <option value="2" selected>Style match 2 and up</option>
+          <option value="0">All style matches</option>
+        </select>
+        <select id="mins" aria-label="Drive time">
+          <option value="30">Within 30 min</option>
+          <option value="45">Within 45 min</option>
+          <option value="60" selected>Within 60 min</option>
+        </select>
+        <label class="chk" for="ver"><input type="checkbox" id="ver"> Source page checked only</label>
+      </div>
+      <div class="frow scroll" id="rangeRow" role="group" aria-label="Dates"></div>
+      <div class="frow scroll" id="kindRow" role="group" aria-label="Types"></div>
     </details>
     <div class="count" id="count" aria-live="polite"></div>
   </div>
 </div>
 <main class="wrap" id="view"></main>
+<footer class="about">
+  <h2>About this list</h2>
+  <p id="aboutVer"></p>
+  <p>Style match rates how likely a sale has clothing, vintage, designer or thrift finds. It is a judgment, not a measurement. Drive times are estimates from Plano and ignore traffic. Estate-sale street addresses are often posted only a day or two before the sale. Confirm times before you go.</p>
+</footer>
 
 <script>
 (function () {
@@ -171,9 +163,8 @@ details.more summary { padding: 10px 0; }
     { id: "ongoing", label: "No fixed date" }
   ];
   var BADGE = { ok: "Source page checked", fix: "Corrected after check", soft: "Not verified", social: "Social post only" };
-  var TABS = [["itinerary", "Itinerary"], ["places", "Shops and places"], ["leads", "Leads"], ["mimis", "Mimi's"], ["method", "How this was checked"]];
   var D = null;
-  var S = { range: "all", kinds: {}, fit: 2, mins: 60, ver: false, q: "", more: { places: 120, leads: 120 } };
+  var S = { range: "all", kinds: {}, fit: 2, mins: 60, ver: false, q: "" };
   var $ = function (s) { return document.querySelector(s); };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -194,16 +185,13 @@ details.more summary { padding: 10px 0; }
     if (!e.s) return false;
     return e.s <= r.b && (e.e || e.s) >= r.a;
   }
-  function passes(e, isEvent) {
+  function passes(e) {
     if (e.f < S.fit) return false;
     if (S.mins < 60 && !(e.m != null && e.m <= S.mins)) return false;
     if (S.q && hay(e).indexOf(S.q) < 0) return false;
-    if (isEvent) {
-      if (S.ver && !(e.ver === "ok" || e.ver === "fix")) return false;
-      if (Object.keys(S.kinds).length && !S.kinds[e.k]) return false;
-      if (!inRange(e)) return false;
-    }
-    return true;
+    if (S.ver && !(e.ver === "ok" || e.ver === "fix")) return false;
+    if (Object.keys(S.kinds).length && !S.kinds[e.k]) return false;
+    return inRange(e);
   }
   function cmp(a, b) { return (b.f - a.f) || ((b.ln || 1) - (a.ln || 1)) || ((a.m == null ? 99 : a.m) - (b.m == null ? 99 : b.m)) || a.n.localeCompare(b.n); }
 
@@ -226,29 +214,22 @@ details.more summary { padding: 10px 0; }
     if (e.cs) more.push("<p><b>Contact:</b> " + esc(e.cs) + "</p>");
     var vn = (e.ver === "fix" || e.ver === "soft") && e.vn ? '<p class="sub">' + esc(e.vn) + "</p>" : "";
     var badge = BADGE[e.ver] ? '<span class="badge ' + e.ver + '">' + BADGE[e.ver] + "</span>" : "";
-    var links2 = links(e).replace(/<a /g, '<a ');
     return '<article class="card f' + e.f + '"><div class="r1"><span class="kind">' + esc(KIND[e.k] || e.k) + "</span>" + fit(e.f) + "<span>" + esc(mins) + "</span></div>" +
       "<h3>" + esc(e.n) + "</h3><p class=\"when\">" + when + "</p>" + rep +
       (where ? '<p class="where">' + esc(where) + "</p>" : "") +
       (e.fn ? '<p class="notes">' + esc(e.fn) + "</p>" : "") +
       (more.length ? '<details class="more"><summary>Details</summary>' + more.join("") + "</details>" : "") + vn +
-      '<div class="foot">' + badge + links2 + "</div></article>";
-  }
-  function row(e) {
-    var where = [e.a, [e.c, e.z].filter(Boolean).join(" ")].filter(Boolean).join(", ");
-    var mins = e.m != null ? e.m + " min" : "";
-    return '<div class="row"><div class="r1"><span class="kind">' + (e.k === "lead" ? "Lead" : "Place") + "</span>" + fit(e.f) + (mins ? "<span>" + mins + "</span>" : "") + "</div><h3>" + esc(e.n) + "</h3>" +
-      (where ? '<p class="where">' + esc(where) + "</p>" : "") +
-      (e.rec ? '<p class="sub">' + esc(e.rec) + "</p>" : "") +
-      (e.fn ? '<p class="notes">' + esc(e.fn) + "</p>" : "") +
-      (e.d ? '<details class="more"><summary>Details</summary><p>' + esc(e.d) + "</p></details>" : "") +
-      '<div class="foot">' + links(e) + "</div></div>";
+      '<div class="foot">' + badge + links(e) + "</div></article>";
   }
 
-  function renderItinerary() {
+  function render() {
     var all = D.events;
-    var list = all.filter(function (e) { return passes(e, true); });
+    var list = all.filter(passes);
     $("#count").textContent = "Showing " + list.length + " of " + all.length + " events. " + (S.fit ? "Style match " + S.fit + " and up. " : "") + "Drive time up to " + S.mins + " min.";
+    var nAct = (S.fit !== 2 ? 1 : 0) + (S.mins !== 60 ? 1 : 0) + (S.ver ? 1 : 0) + (S.range !== "all" ? 1 : 0) + (Object.keys(S.kinds).length ? 1 : 0);
+    $("#fsum").textContent = "Filters" + (nAct ? " (" + nAct + " on)" : "");
+    $("#rangeRow").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.id === S.range)); });
+    $("#kindRow").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(!!S.kinds[b.dataset.id])); });
     var html = "";
     var defaultView = S.range === "all" && !S.q && !Object.keys(S.kinds).length && !S.ver;
     if (defaultView) {
@@ -267,69 +248,22 @@ details.more summary { padding: 10px 0; }
     });
     $("#view").innerHTML = html;
   }
-  function renderList(key, src) {
-    var all = D[key];
-    var list = all.filter(function (e) { return passes(e, false); }).sort(cmp);
-    $("#count").textContent = "Showing " + list.length + " of " + all.length + ". Not re-checked: confirm hours before you drive.";
-    var n = S.more[key];
-    var html = '<div class="list">' + list.slice(0, n).map(row).join("") + "</div>";
-    if (list.length > n) html += '<button class="chip more-btn" id="moreBtn" type="button">Show ' + Math.min(120, list.length - n) + " more</button>";
-    $("#view").innerHTML = list.length ? html : '<p class="empty">Nothing matches these filters.</p>';
-    var b = $("#moreBtn"); if (b) b.onclick = function () { S.more[key] += 120; render(); };
-  }
-  function renderMimi() {
-    var m = D.mimi || [];
-    var html = '<section class="method"><h2>Which Mimi\'s?</h2><p>The best match for fur coats and vintage designer at good prices is <b>MimiLovesVintage</b>, a Lewisville seller who runs closet sales and promotes them on TikTok. This is a best guess from search, not a confirmed match. Compare her posts with what you remember before you rely on it.</p></section><div class="list" style="margin-top:12px">' + m.map(function (e) { var x = e; x.k = x.k || "place"; return row(x); }).join("") + "</div>";
-    $("#count").textContent = m.length + " related records.";
-    $("#view").innerHTML = html;
-  }
-  function renderMethod() {
-    var M = D.meta, v = M.ver || {};
-    var av = M.agent_verdicts || {};
-    $("#count").textContent = "";
-    $("#view").innerHTML = '<section class="method"><h2>How this was checked</h2>' +
-      "<p>24 search lanes covered estate-sale sites, garage-sale boards, auction houses, vintage and holiday market calendars, shop pages, store sales, Facebook, Instagram, TikTok and Google. A second pass filled gaps. Duplicates were merged by address, date and ID.</p>" +
-      "<h3>Verification</h3><ul>" +
-      "<li><b>" + (v.ok || 0) + "</b> events: the source page was re-opened and showed the date and name.</li>" +
-      "<li><b>" + (v.fix || 0) + "</b> events: details were corrected after a second look.</li>" +
-      "<li><b>" + (v.soft || 0) + "</b> events: no page could confirm them. They are listed as found.</li>" +
-      "<li><b>" + (v.social || 0) + "</b> events: only a Facebook, Instagram or TikTok post exists, which a script cannot read.</li></ul>" +
-      "<p>A second pass by six agents re-checked the " + (Object.keys(av).reduce(function (s, k) { return s + av[k]; }, 0)) + " high-style events the script could not settle. They confirmed " + (av.confirmed || 0) + ", corrected " + (av.corrected || 0) + " and found " + (av.cancelled_or_ended || 0) + " ended. " + (av.unconfirmed || 0) + " stayed unconfirmed after two lookups each.</p>" +
-      "<h3>Limits</h3><ul><li>Shops, places and leads were not re-checked. Confirm hours before driving.</li><li>Confirmations by the six agents were read in a browser. A script cannot reopen many of those pages because the sites block it, so they were not re-fetched.</li><li>Estate-sale addresses are often posted only a day or two before the sale.</li><li>Drive times are estimates from Plano and ignore traffic.</li><li>Style match is a judgment of how likely a sale has clothing, vintage, designer or thrift finds. It is a rating, not a measurement.</li><li>" + (M.dropped.ended || 0) + " events that had already ended were dropped, and " + (M.dropped.too_far || 0) + " beyond an hour.</li></ul></section>";
-  }
-
-  function render() {
-    var t = (location.hash || "#itinerary").slice(1);
-    if (!TABS.some(function (x) { return x[0] === t; })) t = "itinerary";
-    $("#tabs").innerHTML = TABS.map(function (x) {
-      var n = x[0] === "itinerary" ? D.events.length : x[0] === "places" ? D.places.length : x[0] === "leads" ? D.leads.length : x[0] === "mimis" ? (D.mimi || []).length : "";
-      return '<a href="#' + x[0] + '"' + (x[0] === t ? ' aria-current="page"' : "") + ">" + x[1] + (n !== "" ? " <span>" + n + "</span>" : "") + "</a>";
-    }).join("");
-    var f = t === "itinerary" || t === "places" || t === "leads";
-    $("#filters").style.display = f ? "" : "none";
-    $("#rangeRow").style.display = $("#kindRow").style.display = $("#verWrap").style.display = t === "itinerary" ? "" : "none";
-    var nAct = (S.fit !== 2 ? 1 : 0) + (S.mins !== 60 ? 1 : 0) + (t === "itinerary" ? (S.ver ? 1 : 0) + (S.range !== "all" ? 1 : 0) + (Object.keys(S.kinds).length ? 1 : 0) : 0);
-    $("#fsum").textContent = "Filters" + (nAct ? " (" + nAct + " on)" : "");
-    if (t === "itinerary") renderItinerary(); else if (t === "places") renderList("places"); else if (t === "leads") renderList("leads"); else if (t === "mimis") renderMimi(); else renderMethod();
-    $("#rangeRow").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.id === S.range)); });
-    $("#kindRow").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(!!S.kinds[b.dataset.id])); });
-  }
 
   function init(data) {
     D = data;
-    var M = D.meta, v = M.ver || {};
+    var v = D.meta.ver || {};
     var best = D.events.filter(function (e) { return e.f === 3; }).length;
-    $("#lede").textContent = D.events.length + " upcoming sales and events, " + best + " rated a top style match, plus " + D.places.length + " shops and places to visit any day. " + ((v.ok || 0) + (v.fix || 0)) + " events had their source page re-checked on Dec 16; the rest are labeled.";
+    $("#lede").textContent = D.events.length + " upcoming sales and events, " + best + " rated a top style match. " + ((v.ok || 0) + (v.fix || 0)) + " had their source page re-checked on Dec 16; the rest are labeled.";
+    $("#aboutVer").textContent = "Snapshot from Dec 16, 2026. " + (v.ok || 0) + " events: the source page was reopened and showed the date and name. " + (v.fix || 0) + ": details corrected after a second look. " + (v.soft || 0) + ": no page could confirm them. " + (v.social || 0) + ": only a Facebook, Instagram or TikTok post exists.";
     $("#rangeRow").innerHTML = RANGES.map(function (r) { return '<button type="button" class="chip" data-id="' + r.id + '" aria-pressed="false">' + r.label + "</button>"; }).join("");
     var present = {}; D.events.forEach(function (e) { present[e.k] = (present[e.k] || 0) + 1; });
     $("#kindRow").innerHTML = KIND_ORDER.filter(function (k) { return present[k]; }).map(function (k) { return '<button type="button" class="chip" data-id="' + k + '" aria-pressed="false">' + KIND[k] + " " + present[k] + "</button>"; }).join("");
     $("#rangeRow").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; S.range = b.dataset.id; render(); });
     $("#kindRow").addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; if (S.kinds[b.dataset.id]) delete S.kinds[b.dataset.id]; else S.kinds[b.dataset.id] = 1; render(); });
-    $("#q").addEventListener("input", function (ev) { S.q = ev.target.value.trim().toLowerCase(); S.more.places = S.more.leads = 120; render(); });
+    $("#q").addEventListener("input", function (ev) { S.q = ev.target.value.trim().toLowerCase(); render(); });
     $("#fit").addEventListener("change", function (ev) { S.fit = +ev.target.value; render(); });
     $("#mins").addEventListener("change", function (ev) { S.mins = +ev.target.value; render(); });
     $("#ver").addEventListener("change", function (ev) { S.ver = ev.target.checked; render(); });
-    window.addEventListener("hashchange", render);
     var mq = window.matchMedia("(min-width: 720px)");
     var syncDet = function () { if (mq.matches) $("#fdet").open = true; };
     syncDet();
